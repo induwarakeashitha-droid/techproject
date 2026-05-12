@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechStream Portal — A/L Notes &amp; Papers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-badge">TS</span>
+      TechStream Portal
+    </a>
+    <div class="nav-links">
+      <a href="#" class="active" onclick="switchTab('all', event)">Home</a>
+      <a href="#" onclick="switchTab('et', event)">E.T.</a>
+      <a href="#" onclick="switchTab('sft', event)">S.F.T.</a>
+      <a href="#" onclick="switchTab('ict', event)">I.C.T.</a>
+      <a href="#" id="navUploadBtn" class="nav-btn-upload" onclick="openUploadModal(event)">+ Upload</a>
+      <a href="#" id="navFavBtn" onclick="showFavorites(event)" style="font-size:0.84rem;font-weight:700;">Favorites</a>
+      <a href="dashboard.html" style="font-size:0.84rem;font-weight:700;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:10px;border:2px solid var(--border);background:#fff;transition:all 0.25s;" onmouseover="this.style.borderColor='var(--slate-blue)';this.style.color='var(--slate-blue)';this.style.transform='translateY(-1px)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)';this.style.transform='none'">Dashboard</a>
+      <div class="user-menu-wrap" id="userMenuWrap" style="display:none;">
+        <button class="user-menu-btn" onclick="toggleUserMenu(event)">
+          <span class="nav-user-avatar" id="userAvatar">U</span>
+          <span class="nav-user-name" id="userName">User</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="user-menu-dropdown" id="userMenuDropdown">
+          <div class="user-menu-header">
+            <strong id="dropdownName">User</strong>
+            <small id="dropdownEmail">user@email.com</small>
+          </div>
+          <button class="user-menu-item" onclick="openProfileModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            My Profile
+          </button>
+          <button class="user-menu-item" onclick="showFavorites()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            My Favorites
+          </button>
+          <button class="user-menu-item danger" onclick="handleLogout()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Sign Out
+          </button>
+        </div>
+      </div>
+      <a href="login.html" id="navLoginBtn" style="font-size:0.88rem;font-weight:700;color:var(--slate-blue);text-decoration:none;padding:9px 20px;border-radius:11px;border:2px solid var(--slate-blue);transition:all 0.25s;" onmouseover="this.style.background='var(--slate-blue)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='var(--slate-blue)'">Sign In</a>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="switchTab('all', event)">Home</a>
+    <a href="#" onclick="switchTab('et', event)">E.T. - Electronics</a>
+    <a href="#" onclick="switchTab('sft', event)">S.F.T. - Science</a>
+    <a href="#" onclick="switchTab('ict', event)">I.C.T. - Technology</a>
+    <a href="#" onclick="showFavorites(event)" id="mobileFavBtn" style="display:none;">Favorites</a>
+    <a href="#" onclick="openUploadModal(event)" id="mobileUploadBtn" style="display:none;color:var(--slate-blue);font-weight:800;">+ Upload</a>
+    <a href="dashboard.html" style="color:var(--navy);font-weight:700;">Dashboard</a>
+    <a href="login.html" id="mobileLoginBtn" style="color:var(--slate-blue);font-weight:800;">Sign In</a>
+    <a href="#" onclick="handleLogout()" id="mobileLogoutBtn" style="display:none;color:var(--red);font-weight:800;">Sign Out</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-eyebrow">
+    <svg width="14" height="14" viewBox="0 0 12 12" fill="currentColor"><circle cx="6" cy="6" r="5"/></svg>
+    A/L Technology Stream - Sri Lanka
+  </div>
+  <h1>Your <span>Notes &amp; Papers</span><br>Hub</h1>
+  <p>Find past papers, short notes, and model answers for E.T., S.F.T., and I.C.T. - all in one place.</p>
+
+  <div class="hero-images">
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=260&fit=crop" alt="Electronics" loading="lazy"/>
+      <div class="img-overlay">
+        <span class="img-label">Electronics</span>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=400&h=260&fit=crop" alt="Science" loading="lazy"/>
+      <div class="img-overlay">
+        <span class="img-label">Science</span>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=260&fit=crop" alt="Technology" loading="lazy"/>
+      <div class="img-overlay">
+        <span class="img-label">Technology</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+    </svg>
+    <input type="text" id="searchInput" placeholder="Search papers, topics, years..." oninput="handleSearch(this)"/>
+    <button class="search-clear" id="clearBtn" onclick="clearSearch()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num" id="totalCount">0</div>
+      <div class="stat-label">Resources</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Subjects</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num" id="statYears">2020-24</div>
+      <div class="stat-label">Years</div>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+  <div class="tabs-wrap">
+    <div class="tabs">
+      <button class="tab-btn active" id="tab-all" onclick="switchTab('all')"><span>All</span></button>
+      <button class="tab-btn" id="tab-et" onclick="switchTab('et')"><span>E.T.</span></button>
+      <button class="tab-btn" id="tab-sft" onclick="switchTab('sft')"><span>S.F.T.</span></button>
+      <button class="tab-btn" id="tab-ict" onclick="switchTab('ict')"><span>I.C.T.</span></button>
+    </div>
+    <div class="filter-wrap">
+      <button class="filter-btn active" id="filter-all" onclick="setFilter('all')">All Types</button>
+      <button class="filter-btn" id="filter-past" onclick="setFilter('past')">Past Papers</button>
+      <button class="filter-btn" id="filter-note" onclick="setFilter('note')">Short Notes</button>
+      <button class="filter-btn" id="filter-model" onclick="setFilter('model')">Model Answers</button>
+    </div>
+  </div>
+
+  <div class="section-header">
+    <span class="section-tag tag-all" id="sectionTag">ALL RESOURCES</span>
+    <span class="section-count" id="countLabel">0 resources</span>
+  </div>
+
+  <div class="cards-grid" id="cardsGrid"></div>
+
+  <div class="empty-state" id="emptyState">
+    <div class="empty-icon">📚</div>
+    <h3>No resources found</h3>
+    <p>Try a different search term or change the subject filter.</p>
+  </div>
+</main>
+
+<!-- UPLOAD / EDIT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" style="max-height:90vh;overflow-y:auto;">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle">Upload New Resource</span>
+      <button class="modal-close" onclick="closeModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Resource Title *</label>
+      <input type="text" class="form-input" id="newTitle" placeholder="e.g. 2024 A/L ICT Past Paper"/>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;">
+      <div class="form-group">
+        <label class="form-label">Subject *</label>
+        <select class="form-select" id="newSubject">
+          <option value="">- Select -</option>
+          <option value="et">E.T.</option>
+          <option value="sft">S.F.T.</option>
+          <option value="ict">I.C.T.</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Category *</label>
+        <select class="form-select" id="newCategory">
+          <option value="">- Select -</option>
+          <option value="past">Past Paper</option>
+          <option value="note">Short Note</option>
+          <option value="model">Model Answer</option>
+        </select>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;">
+      <div class="form-group">
+        <label class="form-label">Year</label>
+        <input type="text" class="form-input" id="newYear" placeholder="2024"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Pages</label>
+        <input type="number" class="form-input" id="newPages" placeholder="32" min="1"/>
+      </div>
+      <div class="form-group">
+        <label class="form-label">File Size</label>
+        <input type="text" class="form-input" id="newSize" placeholder="2.1 MB"/>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Resource URL / Drive Link</label>
+      <input type="url" class="form-input" id="newURL" placeholder="https://drive.google.com/..."/>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Image URL <span style="color:var(--muted);font-weight:400;">(optional)</span></label>
+      <input type="url" class="form-input" id="newImage" placeholder="https://images.unsplash.com/..."/>
+    </div>
+
+    <button class="btn-submit" id="submitBtn" onclick="submitUpload()">Upload Resource</button>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profileModal" onclick="if(event.target===this)closeProfileModal()">
+  <div class="modal" style="max-height:90vh;overflow-y:auto;">
+    <div class="modal-header">
+      <span class="modal-title">My Profile</span>
+      <button class="modal-close" onclick="closeProfileModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <input type="text" class="form-input" id="profileUsername"/>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-input" id="profileEmail"/>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">New Password <span style="color:var(--muted);font-weight:400;">(leave blank to keep current)</span></label>
+      <input type="password" class="form-input" id="profilePassword" placeholder="Enter new password"/>
+    </div>
+
+    <button class="btn-submit" onclick="saveProfile()">Save Changes</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- PDF VIEWER MODAL -->
+<div class="pdf-viewer-overlay" id="pdfViewer">
+  <div class="pdf-viewer-header">
+    <span class="pdf-viewer-title" id="pdfTitle">PDF Viewer</span>
+    <div class="pdf-viewer-controls">
+      <div class="pdf-page-nav" id="pdfPageNav" style="display:none;">
+        <button onclick="pdfPrevPage()" id="pdfPrevBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span class="pdf-page-info" id="pdfPageInfo">1 / 1</span>
+        <button onclick="pdfNextPage()" id="pdfNextBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="pdf-zoom-controls" id="pdfZoomControls" style="display:none;">
+        <button onclick="pdfZoomOut()">-</button>
+        <span class="pdf-zoom-level" id="pdfZoomLevel">100%</span>
+        <button onclick="pdfZoomIn()">+</button>
+      </div>
+      <button class="pdf-close-btn" onclick="closePDFViewer()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="pdf-viewer-body" id="pdfViewerBody">
+    <div class="pdf-loading" id="pdfLoading">
+      <div class="spinner"></div>
+      <p>Loading PDF...</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+if (typeof pdfjsLib !== 'undefined') {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+</script>
+<script src="js/app.js"></script>
+<script src="js/canvas-bg.js"></script>
+</body>
+</html>
